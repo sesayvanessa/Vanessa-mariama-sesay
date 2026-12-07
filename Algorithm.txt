@@ -1,0 +1,40 @@
+Algorithm Design
+Section 1.6 summarises the approach. The step-by-step algorithms are given below, one for the main program and one for each function.
+2.1 Main program
+Step 1.	Start WasteWise-SL.
+Step 2.	Set the constants: OVERFLOW_LEVEL = 90, FULL_LEVEL = 70, MAX_DAYS = 7, MAX_FILL = 100, BASE_FEE = 10.00, EXTRA_PERSON_FEE = 2.00, RECYCLER_DISCOUNT = 0.20, MIN_HOUSEHOLD = 1 and MAX_HOUSEHOLD = 30.
+Step 3.	Create empty urgentQueue, scheduledQueue and routineQueue. Load the four zone names with a report count of 0 for each. Set totalReports and totalPickups to 0 and running to TRUE.
+Step 4.	While running is TRUE, display the menu and read the operator’s choice.
+Step 5.	If the choice is 1, run reportWaste. If 2, run dispatchNextPickup. If 3, run calculateMonthlyFee. If 4, run generateWeeklySummary. If 5, set running to FALSE. Otherwise display “Invalid choice”.
+Step 6.	Return to Step 4.
+Step 7.	When running is FALSE, display a goodbye message and stop.
+2.2 reportWaste
+Step 1.	Read zoneName, binFill, daysSince, wasteType and nearDrain.
+Step 2.	Check binFill and daysSince with validateReport. If they are invalid, display an error message and go back to Step 1.
+Step 3.	Search the zone list for zoneName. If it is not found, display “Zone not listed” and stop.
+Step 4.	Call determineCollectionPriority to get URGENT, SCHEDULED or ROUTINE.
+Step 5.	Add 1 to the report count of the zone and add 1 to totalReports.
+Step 6.	Add the report to the end of the queue that matches the priority.
+Step 7.	Display the ticket number and priority.
+2.3 determineCollectionPriority
+Step 1.	Set isHazard to TRUE if wasteType is HAZARDOUS.
+Step 2.	Set isOverflowing to TRUE if binFill is 90 or more. Set isNearFull to TRUE if binFill is 70 or more.
+Step 3.	Set isOverdue to TRUE if daysSince is 7 or more.
+Step 4.	If isHazard, or isOverflowing, or (nearDrain and isNearFull) is TRUE, return URGENT.
+Step 5.	Otherwise, if isNearFull or isOverdue is TRUE, return SCHEDULED.
+Step 6.	Otherwise, return ROUTINE.
+2.4 dispatchNextPickup
+Step 1.	If urgentQueue has reports, remove the first one. Otherwise, if scheduledQueue has reports, remove the first one. Otherwise, if routineQueue has reports, remove the first one.
+Step 2.	If all three queues are empty, display “No pickups are waiting” and stop.
+Step 3.	Add 1 to totalPickups and display the zone and priority of the pickup.
+2.5 calculateMonthlyFee
+Step 1.	Read householdSize and isRecycler.
+Step 2.	If householdSize is below 1 or above 30, display “Invalid household size” and stop.
+Step 3.	Set fee to BASE_FEE plus (householdSize minus 1) multiplied by EXTRA_PERSON_FEE.
+Step 4.	If isRecycler is TRUE, reduce the fee by 20 percent (multiply by 1 minus RECYCLER_DISCOUNT).
+Step 5.	Display the monthly fee.
+2.6 generateWeeklySummary
+Step 1.	Calculate pending as the sum of the three queue sizes. Display totalReports, totalPickups, pending and the pending count for each priority.
+Step 2.	Set maxCount and busiestIndex to 0.
+Step 3.	For every zone from the first to the last, display its name and report count. If its report count is greater than maxCount, set maxCount to that count and busiestIndex to the zone position.
+Step 4.	If maxCount is greater than 0, display the busiest zone.
